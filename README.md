@@ -8,7 +8,7 @@ This is a FastAPI-based AI agent system for monitoring IMAP inboxes, classifying
 ### Local Development
 ```bash
 # 1. Clone and setup
-git clone <repo-url>
+git clone https://github.com/deliteser112/marketing-ops-ai.git
 cd marketing-ops-ai
 
 # 2. Install dependencies
