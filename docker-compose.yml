@@ -1,0 +1,110 @@
+version: '3.8'
+
+services:
+  # FastAPI Main API Service
+  marketing-ops-ai-api:
+    build: .
+    container_name: marketing-ops-ai-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"    # FastAPI port
+    environment:
+      # Email Configuration
+      - IMAP_HOST=${IMAP_HOST:-imap.gmail.com}
+      - IMAP_PORT=${IMAP_PORT:-993}
+      - IMAP_USERNAME=${IMAP_USERNAME}
+      - IMAP_PASSWORD=${IMAP_PASSWORD}
+      - IMAP_FOLDER=${IMAP_FOLDER:-INBOX}
+      - IMAP_CHECK_INTERVAL=${IMAP_CHECK_INTERVAL:-30}
+      
+      # LLM Configuration
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      
+      # API Configuration
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-production}
+      - MOCK_API_URL=http://marketing-ops-ai-mock:5000/store_draft
+      
+      # Logging
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - LOG_FORMAT=${LOG_FORMAT:-json}
+      
+      # Environment
+      - ENVIRONMENT=${ENVIRONMENT:-development}
+      - PYTHONPATH=/app
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    command: ["python", "-m", "uvicorn", "api.rest_api:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    
+  # Email Processing Worker
+  marketing-ops-ai-worker:
+    build: .
+    container_name: marketing-ops-ai-worker
+    restart: unless-stopped
+    environment:
+      # Email Configuration
+      - IMAP_HOST=${IMAP_HOST:-imap.gmail.com}
+      - IMAP_PORT=${IMAP_PORT:-993}
+      - IMAP_USERNAME=${IMAP_USERNAME}
+      - IMAP_PASSWORD=${IMAP_PASSWORD}
+      - IMAP_FOLDER=${IMAP_FOLDER:-INBOX}
+      - IMAP_CHECK_INTERVAL=${IMAP_CHECK_INTERVAL:-30}
+      
+      # LLM Configuration
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      
+      # API Configuration
+      - MOCK_API_URL=http://marketing-ops-ai-mock:5000/store_draft
+      - POLL_INTERVAL_SEC=${POLL_INTERVAL_SEC:-30}
+      
+      # Logging
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - LOG_FORMAT=${LOG_FORMAT:-console}
+      
+      # Environment
+      - ENVIRONMENT=${ENVIRONMENT:-development}
+      - PYTHONPATH=/app
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      - marketing-ops-ai-mock
+    command: ["python", "main.py"]
+    
+  # Mock API Server
+  marketing-ops-ai-mock:
+    build: .
+    container_name: marketing-ops-ai-mock
+    restart: unless-stopped
+    ports:
+      - "5000:5000"    # Mock API port
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - ENVIRONMENT=${ENVIRONMENT:-development}
+      - PYTHONPATH=/app
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    command: ["python", "api/mock_server.py"]
+
+# Optional volumes for persistent data
+volumes:
+  app_data:
+  app_logs:

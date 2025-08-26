@@ -1,0 +1,26 @@
+Sample test emails for integration testing:
+
+===== MARKETPLACE PROJECT INQUIRY =====
+From: jane@acme.com
+Subject: E-commerce Site Development Quote Request
+Body: Hi there! We're looking for a development team to build a new e-commerce platform. Our budget is around $30,000 and we'd like to launch by Q2. Can you send us a detailed proposal? Thanks, Jane
+
+===== AWARDS SUBMISSION QUESTION =====
+From: designer@creative.com
+Subject: DesignRush Awards 2024 Submission
+Body: Hello, I'd like to submit our latest logo design for the 2024 DesignRush Awards. What's the deadline and what materials do I need to provide? Best regards, Alex
+
+===== SPOTLIGHT FEATURE REQUEST =====
+From: portfolio@studio.com
+Subject: Feature Request - Design Spotlight
+Body: Hi DesignRush team, we recently completed an amazing rebranding project and would love to be featured in your design spotlight. We have case studies and high-res images ready. Let me know if you're interested!
+
+===== PARTNERSHIP OPPORTUNITY =====
+From: partnerships@techfirm.com
+Subject: Strategic Partnership Proposal
+Body: Dear DesignRush, we're a growing tech company and would like to explore a partnership opportunity. We believe our services complement yours perfectly. Can we schedule a call to discuss? Thanks, Maria
+
+===== SPAM =====
+From: winner@fake.com
+Subject: Congratulations! You've Won $1,000,000!
+Body: URGENT! You have been selected as the winner of our international lottery! Click here to claim your prize of ONE MILLION DOLLARS! This offer expires in 24 hours!

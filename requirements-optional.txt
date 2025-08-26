@@ -1,0 +1,20 @@
+# Optional LLM Provider Dependencies
+# Install these only if you need the specific providers
+
+# For local LLM support (Ollama)
+# Note: May have version conflicts with main requirements
+# Install in a separate environment if needed
+langchain-ollama>=0.3.7
+
+# For additional async support
+asyncio-mqtt>=0.11.0
+
+# For advanced monitoring (optional)
+prometheus-client>=0.19.0
+
+# For development and testing
+pytest>=7.4.3
+pytest-asyncio>=0.21.1
+black>=23.11.0
+isort>=5.12.0
+mypy>=1.7.1
